@@ -865,7 +865,8 @@
      * Builds the 4:3 photo markup with an automatic cute pastel fallback
      * if the user hasn't uploaded that specific image file yet.
      */
-    function buildCardPhotoMarkup(card, extraImgClasses = "") {
+    function buildCardPhotoMarkup(card, "!w-auto !h-auto max-h-40 aspect-[3/4] mx-auto rounded-xl") {
+    // function buildCardPhotoMarkup(card, extraImgClasses = "") {
       const catStyle = CAT_CONFIG[card.cat] || CAT_CONFIG.Gray;
       return `
         <img
