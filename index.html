@@ -601,6 +601,7 @@
        JAVASCRIPT: CAT ROSTER, LAZY LOADING, PACK MECHANICS & GIFT CODES
   ====================================================================== -->
   <script>
+    const ENABLE_INSTANT_COLLECT = true; // Set to false before sharing with friends
     /**
      * =====================================================================
      * 1. PASTEL RARITY & CAT THEME SETTINGS
@@ -1686,6 +1687,10 @@
           craftBtn.textContent = canAfford
             ? `Craft with ${cost} Purr Dust ✨`
             : `Need ${cost} Purr Dust (Have ${purrDust})`;
+          
+          const instantBtn = document.getElementById("btn-test-instant-collect");
+          if (instantBtn) {
+            instantBtn.classList.toggle("hidden", !ENABLE_INSTANT_COLLECT);
         } else {
           craftPanel.classList.add("hidden");
         }
