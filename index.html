@@ -101,30 +101,6 @@
     .flip-card-inner.is-flipped .flip-face-back {
       z-index: 1;
     }
-    .flip-card-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.72s cubic-bezier(0.34, 1.35, 0.64, 1);
-      transform-style: preserve-3d;
-    }
-    .flip-card-inner.is-flipped {
-      transform: rotateY(180deg);
-    }
-    .flip-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border-radius: 1.35rem;
-      overflow: hidden;
-    }
-    .flip-face-back {
-      transform: rotateY(0deg);
-    }
-    .flip-face-front {
-      transform: rotateY(180deg);
-    }
 
     /* Cute pastel aura pulses on face-down Treat Pack cards */
     @keyframes pulseRarePastel {
@@ -471,7 +447,6 @@
       </div>
 
       <!-- Crafting Section (Shown when card is missing/locked) -->
-      <!-- Removing the crafting section
       <div id="modal-craft-panel" class="hidden bg-amber-50 border-2 border-amber-200 rounded-2xl p-3.5 mb-4">
         <div class="flex items-center justify-between gap-2 mb-2">
           <span class="text-xs font-extrabold text-amber-800 uppercase tracking-wider">✨ Craft Missing Card</span>
@@ -485,7 +460,6 @@
           Craft with 40 Purr Dust ✨
         </button>
       </div>
-      -->
 
       <!-- Dev / Test Controls -->
       <div class="flex flex-col sm:flex-row gap-2">
@@ -862,7 +836,7 @@
      */
 
     /**
-     * Builds the 4:3 photo markup with an automatic cute pastel fallback
+     * Builds the photo markup with an automatic cute pastel fallback
      * if the user hasn't uploaded that specific image file yet.
      */
     function buildCardPhotoMarkup(card, extraImgClasses = "") {
@@ -982,7 +956,7 @@
     }
 
     /**
-     * Reveals the "Put in Album & Close" button once all 3 cards are flipped.
+     * Reveals the "Collect & Close" button once all 3 cards are flipped.
      */
     function checkAllPackCardsFlipped() {
       const allFlipped = currentPackPulls.every(p => p.flipped);
@@ -1198,10 +1172,11 @@
                 }
               </div>
 
-              <!-- 4:3 Cat Photo / Fallback -->
+              <!-- 3:4 Cat Photo / Fallback -->
               <div class="w-fit max-h-40 aspect-[3/4] mx-auto rounded-2xl overflow-hidden border-2 border-pink-100 mb-2 shrink-0">
                 ${buildCardPhotoMarkup(card, "w-full h-full object-cover")}
               </div>
+
               <!-- Cat Pill, Rarity & Title -->
               <div class="min-h-0 flex-1 flex flex-col justify-end">
                 <div class="flex items-center justify-between gap-1 mb-1">
@@ -1413,17 +1388,19 @@
       // Crafting Panel (Visible only when locked)
       const craftPanel = document.getElementById("modal-craft-panel");
       const craftBtn = document.getElementById("btn-craft-card");
-      if (!isUnlocked) {
-        const cost = rarityStyle.craftCost;
-        const canAfford = purrDust >= cost;
-        craftPanel.classList.remove("hidden");
-        document.getElementById("modal-dust-status").textContent = `Your Dust: ${purrDust} ✨`;
-        craftBtn.disabled = !canAfford;
-        craftBtn.textContent = canAfford
-          ? `Craft with ${cost} Purr Dust ✨`
-          : `Need ${cost} Purr Dust (Have ${purrDust})`;
-      } else {
-        craftPanel.classList.add("hidden");
+      if (craftPanel && craftBtn) {
+        if (!isUnlocked) {
+          const cost = rarityStyle.craftCost;
+          const canAfford = purrDust >= cost;
+          craftPanel.classList.remove("hidden");
+          document.getElementById("modal-dust-status").textContent = `Your Dust: ${purrDust} ✨`;
+          craftBtn.disabled = !canAfford;
+          craftBtn.textContent = canAfford
+            ? `Craft with ${cost} Purr Dust ✨`
+            : `Need ${cost} Purr Dust (Have ${purrDust})`;
+        } else {
+          craftPanel.classList.add("hidden");
+        }
       }
 
       // Test Lock Toggle Button
