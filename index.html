@@ -101,22 +101,124 @@
       z-index: 1;
     }
 
-    /* Cute pastel aura pulses on face-down Treat Pack cards */
+    /* Upgraded Rare & Mythic Face-Down Pack Hint Flair */
     @keyframes pulseRarePastel {
-      0%, 100% { box-shadow: 0 0 16px rgba(167, 139, 250, 0.45), inset 0 0 14px rgba(196, 181, 253, 0.35); }
-      50% { box-shadow: 0 0 28px rgba(139, 92, 246, 0.75), inset 0 0 22px rgba(196, 181, 253, 0.6); }
+      0%, 100% {
+        box-shadow: 0 0 20px rgba(168, 85, 247, 0.55), 0 0 42px rgba(192, 132, 252, 0.3), inset 0 0 22px rgba(216, 180, 254, 0.55);
+      }
+      50% {
+        box-shadow: 0 0 34px rgba(147, 51, 234, 0.85), 0 0 60px rgba(192, 132, 252, 0.55), inset 0 0 32px rgba(233, 213, 255, 0.85);
+      }
     }
+
     @keyframes pulseMythicPastel {
-      0%, 100% { box-shadow: 0 0 20px rgba(251, 191, 36, 0.55), inset 0 0 18px rgba(253, 224, 71, 0.45); }
-      50% { box-shadow: 0 0 36px rgba(245, 158, 11, 0.9), inset 0 0 26px rgba(254, 240, 138, 0.75); }
+      0%, 100% {
+        box-shadow: 0 0 26px rgba(245, 158, 11, 0.75), 0 0 56px rgba(251, 191, 36, 0.45), inset 0 0 26px rgba(254, 240, 138, 0.65);
+      }
+      50% {
+        box-shadow: 0 0 44px rgba(245, 158, 11, 1), 0 0 82px rgba(253, 224, 71, 0.75), inset 0 0 38px rgba(254, 249, 195, 0.95);
+      }
     }
+
+    @keyframes backSheenSweep {
+      0% { transform: translateX(-160%) rotate(24deg); }
+      45%, 100% { transform: translateX(260%) rotate(24deg); }
+    }
+
+    @keyframes emblemFloatRare {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-6px) scale(1.06); }
+    }
+
+    @keyframes emblemDanceMythic {
+      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+      25% { transform: translateY(-6px) rotate(-6deg) scale(1.09); }
+      50% { transform: translateY(-8px) rotate(0deg) scale(1.12); }
+      75% { transform: translateY(-6px) rotate(6deg) scale(1.09); }
+    }
+
+    @keyframes spinHaloSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
     .pack-hint-rare {
-      animation: pulseRarePastel 2.1s infinite ease-in-out;
-      border-color: #a78bfa !important;
+      background: linear-gradient(145deg, #f5f3ff 0%, #e9d5ff 48%, #ddd6fe 100%) !important;
+      border-color: #9333ea !important;
+      animation: pulseRarePastel 2s infinite ease-in-out;
     }
+    .pack-hint-rare::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      left: 0;
+      width: 42%;
+      height: 160%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.15) 30%,
+        rgba(243, 232, 255, 0.85) 50%,
+        rgba(255, 255, 255, 0.15) 70%,
+        transparent 100%
+      );
+      pointer-events: none;
+      animation: backSheenSweep 3.2s infinite ease-in-out;
+    }
+
     .pack-hint-mythic {
-      animation: pulseMythicPastel 1.7s infinite ease-in-out;
-      border-color: #fbbf24 !important;
+      background: linear-gradient(140deg, #fef9c3 0%, #fde68a 42%, #fbcfe8 78%, #fef08a 100%) !important;
+      border-color: #f59e0b !important;
+      animation: pulseMythicPastel 1.5s infinite ease-in-out;
+    }
+    .pack-hint-mythic::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      left: 0;
+      width: 48%;
+      height: 160%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.25) 25%,
+        rgba(255, 255, 255, 0.95) 50%,
+        rgba(254, 240, 138, 0.4) 75%,
+        transparent 100%
+      );
+      pointer-events: none;
+      animation: backSheenSweep 2.2s infinite ease-in-out;
+    }
+
+    .pack-emblem-rare {
+      animation: emblemFloatRare 2.2s infinite ease-in-out;
+      box-shadow: 0 0 22px rgba(168, 85, 247, 0.55);
+      border-color: #c084fc !important;
+    }
+
+    .pack-emblem-mythic {
+      animation: emblemDanceMythic 1.8s infinite ease-in-out;
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.85);
+      border-color: #f59e0b !important;
+      background: linear-gradient(135deg, #ffffff 0%, #fef9c3 100%) !important;
+    }
+
+    .mythic-orbit-ring {
+      position: absolute;
+      inset: -10px;
+      border-radius: 9999px;
+      border: 2px dashed rgba(245, 158, 11, 0.75);
+      animation: spinHaloSlow 9s linear infinite;
+      pointer-events: none;
+    }
+
+    .rare-orbit-ring {
+      position: absolute;
+      inset: -8px;
+      border-radius: 9999px;
+      border: 2px dotted rgba(147, 51, 234, 0.6);
+      animation: spinHaloSlow 12s linear infinite;
+      pointer-events: none;
     }
 
     @keyframes popIn {
@@ -1724,9 +1826,42 @@
         const rarityStyle = RARITY_CONFIG[card.rarity] || RARITY_CONFIG.Common;
         const catStyle = getCatStyle(card.cat);
 
-        let backAuraClass = "border-pink-200 hover:border-pink-400";
-        if (card.rarity === "Rare") backAuraClass = "pack-hint-rare";
-        if (card.rarity === "Mythic") backAuraClass = "pack-hint-mythic";
+        const isRare = card.rarity === "Rare";
+        const isMythic = card.rarity === "Mythic";
+
+        let backAuraClass = "bg-gradient-to-br from-pink-100 via-purple-100 to-amber-100 border-pink-200 hover:border-pink-400";
+        if (isRare) backAuraClass = "pack-hint-rare";
+        if (isMythic) backAuraClass = "pack-hint-mythic";
+
+        const emblemClass = isMythic
+          ? "pack-emblem-mythic"
+          : isRare
+          ? "pack-emblem-rare"
+          : "bg-white/90 border-pink-200";
+
+        const centerEmoji = isMythic ? "👑" : isRare ? "💜" : "🐾";
+
+        const topLabelColor = isMythic
+          ? "text-amber-900"
+          : isRare
+          ? "text-purple-900"
+          : "text-pink-700";
+
+        const cornerSparkles = isMythic
+          ? `<span class="text-xs">✨</span>`
+          : isRare
+          ? `<span class="text-xs">✦</span>`
+          : "";
+
+        const bottomBadgeHtml = isMythic
+          ? `<span class="inline-flex items-center gap-1 mt-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-amber-950 border border-amber-600/40 text-[11px] font-extrabold tracking-wide uppercase shadow-sm">
+               👑 MYTHIC AURA ✨
+             </span>`
+          : isRare
+          ? `<span class="inline-flex items-center gap-1 mt-1.5 px-3 py-1 rounded-full bg-purple-600 text-white border border-purple-400 text-[11px] font-extrabold tracking-wide uppercase shadow-xs">
+               💜 RARE SHIMMER
+             </span>`
+          : `<p class="text-[11px] font-bold text-[#786888] mt-0.5">🍀 Mystery Kitty Snapshot</p>`;
 
         const slot = document.createElement("div");
         slot.className = "flip-scene cursor-pointer select-none";
@@ -1737,27 +1872,22 @@
         slot.innerHTML = `
           <div id="pack-card-inner-${index}" class="flip-card-inner">
             <!-- FACE-DOWN PASTEL CARD BACK -->
-            <div class="flip-face flip-face-back bg-gradient-to-br from-pink-100 via-purple-100 to-amber-100 border-3 ${backAuraClass} p-5 flex flex-col items-center justify-between shadow-xl">
-              <div class="w-full flex justify-between items-center text-[11px] font-extrabold tracking-widest text-pink-700 uppercase">
-                <span>Purrfect Deck</span>
-                <span>#${index + 1}</span>
+            <div class="flip-face flip-face-back border-3 ${backAuraClass} p-5 flex flex-col items-center justify-between shadow-xl relative">
+              <div class="w-full flex justify-between items-center text-[11px] font-extrabold tracking-widest ${topLabelColor} uppercase z-10">
+                <span>${cornerSparkles} Purrfect Deck</span>
+                <span>#${index + 1} ${cornerSparkles}</span>
               </div>
 
-              <div class="w-24 h-24 rounded-full bg-white/90 border-2 border-pink-200 flex items-center justify-center shadow-sm">
-                <span class="text-4xl">🐾</span>
+              <div class="relative flex items-center justify-center z-10">
+                ${isMythic ? `<div class="mythic-orbit-ring"></div>` : isRare ? `<div class="rare-orbit-ring"></div>` : ""}
+                <div class="w-24 h-24 rounded-full bg-white/95 border-2 flex items-center justify-center shadow-sm ${emblemClass}">
+                  <span class="text-4xl">${centerEmoji}</span>
+                </div>
               </div>
 
-              <div class="text-center">
+              <div class="text-center z-10">
                 <p class="text-xs font-extrabold uppercase tracking-wider text-[#3b2d4a]">Tap to Reveal!</p>
-                <p class="text-[11px] font-bold text-[#786888] mt-0.5">
-                  ${
-                    card.rarity === "Mythic"
-                      ? "👑 Golden Mythic Sparkle!"
-                      : card.rarity === "Rare"
-                      ? "💜 Lavender Rare Shimmer!"
-                      : "🍀 Mystery Kitty Snapshot"
-                  }
-                </p>
+                ${bottomBadgeHtml}
               </div>
             </div>
 
